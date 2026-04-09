@@ -1,0 +1,184 @@
+module noetix {
+module bumi {
+module agent {
+
+    @appendable
+    enum OpType {
+        OP_SET,
+        OP_GET,
+        OP_REPORT
+    };
+
+    module system {
+        @appendable
+        enum WorkStatus {
+            SLEEPED,
+            WAKEUPED
+        };
+
+        @appendable
+        enum StatusChangeReason {
+            AUDIO_WAKEUPED,
+            CMD_WAKEUPED,
+            AUDIO_SLEEPED,
+            CMD_SLEEPED,
+            TIMEOUT_SLEEPED,
+            ERROR_SLEEPED
+        };
+
+        // topic: /noetix/bumi/agent/system/wakeup
+        @mutable @autoid(HASH)
+        struct Wakeup {
+            uint64 message_id;
+            boolean wakeup_response_words;
+        };
+
+        // topic: /noetix/bumi/agent/system/sleep
+        @mutable @autoid(HASH)
+        struct Sleep {
+            uint64 message_id;
+            boolean enable_sleep_words;
+        };
+
+        // topic: /noetix/bumi/agent/system/reset
+        @mutable @autoid(HASH)
+        struct Reset {
+            uint64 message_id;
+        };
+
+        // topic: /noetix/bumi/agent/system/status
+        @mutable @autoid(HASH)
+        struct Status {
+            uint64 message_id;
+            WorkStatus value;
+            StatusChangeReason reason;
+        };
+
+        // topic: /noetix/bumi/agent/system/error
+        @mutable @autoid(HASH)
+        struct Error {
+            uint64 message_id;
+            int32 code;
+            string message;
+        };
+    }; /* module system */
+
+    module common {
+        module config {
+            // topic: /noetix/bumi/agent/common/config/timeout_without_conversation/opt
+            @mutable @autoid(HASH)
+            struct TimeoutWithoutConversation {
+                uint64 message_id;
+                OpType type;
+                int32 timeout;
+            };
+
+            // topic: /noetix/bumi/agent/common/config/wakeup_words/opt
+            @mutable @autoid(HASH)
+            struct WakeupWords {
+                uint64 message_id;
+                OpType type;
+                string wakeup_words;
+            };
+
+            // topic: /noetix/bumi/agent/common/config/wakeup_response_words/opt
+            @mutable @autoid(HASH)
+            struct WakeupResponseWords {
+                uint64 message_id;
+                OpType type;
+                string wakeup_response_words;
+            };
+
+            // topic: /noetix/bumi/agent/common/config/sleep_response_words/opt
+            @mutable @autoid(HASH)
+            struct SleepResponseWords {
+                uint64 message_id;
+                OpType type;
+                string sleep_response_words;
+            };
+        }; /* module config */
+    }; /* module common */
+
+    module asr {
+        // topic: /noetix/bumi/agent/asr/config/opt
+        // topic: /noetix/bumi/agent/asr/config
+        @mutable @autoid(HASH)
+        struct Config {
+            uint64 message_id;
+            OpType type;
+            string asr_config;
+        };
+
+    }; /* module asr */
+
+    module tts {
+        // topic: /noetix/bumi/agent/tts/config/opt
+        // topic: /noetix/bumi/agent/tts/config
+        @mutable @autoid(HASH)
+        struct Config {
+            uint64 message_id;
+            OpType type;
+            string tts_config;
+        };
+
+
+        // topic: /noetix/bumi/agent/tts/text_input
+        @mutable @autoid(HASH)
+        struct TextInput {
+            uint64 message_id;
+            string content;
+            int32 interrupt_mode;
+        };
+    }; /* module tts */
+
+    module llm {
+        // topic: /noetix/bumi/agent/llm/config/opt
+        // topic: /noetix/bumi/agent/llm/config
+        @mutable @autoid(HASH)
+        struct Config {
+            uint64 message_id;
+            OpType type;
+            string llm_config;
+        };
+
+        // topic: /noetix/bumi/agent/llm/text_input
+        @mutable @autoid(HASH)
+        struct TextInput {
+            uint64 message_id;
+            string content;
+            int32 interrupt_mode;
+        };
+
+        // topic: /noetix/bumi/agent/llm/image_input
+        @mutable @autoid(HASH)
+        struct ImageInput {
+            uint64 message_id;
+            string content;
+            int32 interrupt_mode;
+            string image_config;
+        };
+    }; /* module llm */
+
+    module conversation {
+        // topic: /noetix/bumi/agent/conversation/interrupt
+        @mutable @autoid(HASH)
+        struct Interrupt {
+            uint64 message_id;
+        };
+
+        @mutable @autoid(HASH)
+        struct Status {
+            uint64 message_id;
+            string data;
+        };
+
+        @mutable @autoid(HASH)
+        struct Subtitle {
+            uint64 message_id;
+            string data;
+        };
+    };
+
+}; /* module neotix */
+}; /* module bumi */
+}; /* module agent */
